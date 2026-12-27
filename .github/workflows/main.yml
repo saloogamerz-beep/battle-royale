@@ -1,0 +1,27 @@
+
+name: Battle Royale Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Game Project Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Game Files
+        run: |
+          echo "Checking Battle Royale project..."
+          test -f SafeZone.cs
+          echo "SafeZone.cs found successfully!"
+
+      - name: Test Successful
+        run: echo "Battle Royale Tests Passed!"
